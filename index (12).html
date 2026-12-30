@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Договори доби Руїни: тренажер</title>
+<meta name="claude:search" content="Тренажер ZNOHUB для повторення теми «Руїна»: раунд 1 — зібрати 10 договорів 1658-1686 рр. (рік, сторони, головна умова), раунд 2 — впізнати договір за цитатою.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.3.4/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.3.4/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.3.4/700.css">
+<style>
+:root{color-scheme:light;--red:#EB261D;--deep:#B0150E;--pink:#FFDBDB;--blush:#FFF0EF;--tile:#FDE6E4;--ink:#000614;--mute:#5d5f6b;--ok:#1f8a4c;--okbg:#E6F5EC}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--blush);color:var(--ink);font:16px/1.35 "Google Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1400px;margin:0 auto;padding:12px max(1.6vw,10px) 24px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 2px 0 var(--pink)}
+.dots{display:flex;gap:7px}.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.logo{height:26px;width:auto}
+.ttl{font-weight:700;color:var(--red);font-size:18px;white-space:nowrap}
+.score{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.team{cursor:default;display:flex;align-items:center;gap:10px;border-radius:999px;padding:6px 8px 6px 16px;background:var(--blush);font-weight:500;border:2px solid transparent;transition:.2s}
+.team b{background:#fff;color:var(--red);border-radius:999px;min-width:44px;text-align:center;padding:4px 10px;font-size:20px}
+.team.on{border-color:var(--red);background:var(--pink)}
+.team span[contenteditable]{outline:none;border-bottom:1px dashed transparent}
+.team span[contenteditable]:focus{border-bottom-color:var(--red)}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red);background:var(--blush);border:2px solid var(--pink);border-radius:999px;padding:7px 16px;min-width:92px}
+.timer.run{border-color:var(--red)}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hint p{margin:0;color:var(--mute);font-size:15px}
+.hint p b{color:var(--red)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:9px 20px;min-height:42px;font-weight:700;background:var(--red);color:#fff;box-shadow:0 6px 16px -8px var(--deep)}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+.btn.ghost:hover{background:var(--pink)}
+/* board */
+.board{background:#fff;border-radius:24px;padding:14px;box-shadow:0 2px 0 var(--pink);display:grid;grid-template-columns:minmax(170px,1.05fr) minmax(110px,.6fr) minmax(200px,1.25fr) minmax(240px,1.6fr);gap:8px}
+.hd{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding:2px 10px 4px}
+.lead{background:var(--red);color:#fff;border-radius:16px;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:10px;min-height:58px}
+.lead em{font-style:normal;font-size:13px;font-weight:700;background:#fff;color:var(--red);border-radius:999px;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.slot{border:2px dashed #F5A9A3;background:var(--blush);border-radius:16px;min-height:58px;display:flex;align-items:center;padding:8px 12px;color:#c98a85;font-size:14px;transition:background .15s,border-color .15s}
+.slot.target{border-color:var(--red);background:var(--pink);cursor:pointer}
+.slot.over{border-style:solid;border-color:var(--red);background:var(--pink)}
+.slot.done{border:2px solid var(--ok);background:var(--okbg);color:var(--ink);font-size:15px;font-weight:500}
+.slot.shown{border:2px solid var(--red);background:#fff;color:var(--ink);font-size:15px}
+.slot.bad{animation:bad .45s}
+@keyframes bad{0%,100%{transform:none}20%{transform:translateX(-6px);background:#FFC9C4}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.slot.done::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
+/* pool */
+.pool{display:flex;flex-direction:column;gap:10px}
+.lane{background:#fff;border-radius:20px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 2px 0 var(--pink)}
+.lane h3{margin:0;flex:none;width:112px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding-top:9px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.card{background:var(--tile);border:2px solid transparent;border-radius:14px;padding:8px 14px;font-size:15px;font-weight:500;cursor:grab;user-select:none;max-width:360px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 14px -8px var(--deep)}
+.card.sel{border-color:var(--red);background:#fff;box-shadow:0 0 0 4px var(--pink)}
+.card.y{font-weight:700;color:var(--red);font-size:17px}
+.empty{color:var(--mute);font-size:14px;padding-top:8px}
+/* finish */
+.finish{position:fixed;inset:0;background:rgba(0,6,20,.35);display:grid;place-items:center;padding:20px;z-index:5}
+.finish .box{background:#fff;border-radius:28px;padding:30px 34px;text-align:center;max-width:520px;box-shadow:0 20px 60px -20px rgba(0,0,0,.4)}
+.finish h2{margin:0 0 8px;color:var(--red);font-size:30px}
+.finish p{margin:0 0 18px;font-size:18px}
+.hidden{display:none!important}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}.hd{display:none}.lead{grid-column:1/-1}.lane{flex-direction:column}.lane h3{width:auto;padding:0}}
+@media(max-width:700px){.ttl{display:none}.top{border-radius:22px;flex-wrap:wrap}}
+body{font-size:17px}
+.wrap{max-width:1500px}
+.tabs{display:flex;gap:6px;margin-left:8px}
+.tab{border:2px solid var(--pink);background:var(--blush);color:var(--red);font-weight:700;border-radius:999px;padding:8px 16px}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.board{grid-template-columns:minmax(200px,1fr) minmax(90px,.42fr) minmax(220px,1.15fr) minmax(280px,1.7fr);gap:7px}
+.lead{min-height:52px;font-size:16px}
+.slot{min-height:52px;font-size:15px}
+.slot.done,.slot.shown{font-size:15px}
+.card{font-size:15.5px}
+.card.y{font-size:18px}
+.quiz{background:#fff;border-radius:26px;padding:26px 30px;box-shadow:0 2px 0 var(--pink);display:flex;flex-direction:column;gap:16px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qnum{font-weight:700;color:var(--red);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.qdots{display:flex;gap:6px}.qdots i{width:12px;height:12px;border-radius:50%;background:var(--pink);display:block}.qdots i.ok{background:var(--ok)}.qdots i.cur{background:var(--red)}
+blockquote{margin:0;background:var(--tile);border-left:6px solid var(--red);border-radius:16px;padding:22px 26px;font-size:22px;line-height:1.45;font-style:italic}
+.qwho{color:var(--mute);font-size:16px;margin-top:-6px;padding-left:4px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.opt{border:2px solid var(--pink);background:#fff;border-radius:16px;padding:14px 10px;font-weight:700;font-size:16px;min-height:62px;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--red);background:var(--blush)}
+.opt.right,.opt.right:hover{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:#FFE1DE;border-color:#F5A9A3;color:#c98a85;text-decoration:line-through}
+.opt.dim{opacity:.45}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px}
+.qsrc{font-size:15px;color:var(--ink);background:var(--okbg);border-radius:14px;padding:10px 14px;flex:1}
+.qsrc b{color:var(--ok)}
+@media(max-width:900px){.opts{grid-template-columns:repeat(2,1fr)}.tabs{order:5;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="dots"><i style="background:#F06B60"></i><i style="background:#F2C14E"></i><i style="background:#5CC55C"></i></span>
+  <img class="logo" src="data:image/png;base64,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" alt="znohub.">
+  <span class="ttl">Договори доби Руїни</span>
+  <nav class="tabs">
+    <button class="tab on" data-r="1">1. Збери договір</button>
+    <button class="tab" data-r="2">2. Чия цитата?</button>
+  </nav>
+  <div class="score">
+    <span class="team on"><span id="lab0">Зібрано</span><b id="s0">0/30</b></span>
+    <span class="team">Помилок<b id="s1">0</b></span>
+    <button class="timer" id="timer" title="Запустити / зупинити таймер">⏱ 00:00</button>
+  </div>
+</header>
+
+<!-- ROUND 1 -->
+<section id="r1">
+<div class="hint">
+  <p>Оберіть картку, потім клітинку. <b>Правильно</b> — картка стає на місце, <b>помилка</b> — повертається вниз.</p>
+  <div class="ctrl">
+    <button class="btn ghost" id="reveal">Показати відповіді</button>
+    <button class="btn" id="reset">Заново</button>
+  </div>
+</div>
+<section class="board" id="board">
+  <div class="hd">Договір</div><div class="hd">Рік</div><div class="hd">Хто і з ким</div><div class="hd">Головна умова</div>
+</section>
+<section class="pool" id="pool"></section>
+</section>
+
+<!-- ROUND 2 -->
+<section id="r2" class="hidden">
+<div class="hint">
+  <p>Прочитайте уривок і натисніть договір, до якого він належить. <b>Помилка</b> — кнопка гасне, спробуйте ще.</p>
+  <div class="ctrl"><button class="btn" id="reset2">Заново</button></div>
+</div>
+<div class="quiz">
+  <div class="qhead"><span class="qnum" id="qnum">Цитата 1 / 8</span><span class="qdots" id="qdots"></span></div>
+  <blockquote id="qtext"></blockquote>
+  <div class="qwho" id="qwho"></div>
+  <div class="opts" id="opts"></div>
+  <div class="qfoot">
+    <div class="qsrc hidden" id="qsrc"></div>
+    <button class="btn hidden" id="qnext">Далі →</button>
+  </div>
+</div>
+</section>
+</div>
+
+<div class="finish hidden" id="finish"><div class="box">
+  <h2 id="ftitle">Готово!</h2>
+  <p id="fres"></p>
+  <button class="btn ghost" id="view">Переглянути</button> <button class="btn" id="again">Ще раз</button>
+</div></div>
+
+<script>
+const A='’';
+const T=[
+ ['Гадяцький договір','1658','І. Виговський і Річ Посполита','«Велике князівство Руське» у союзі з Польщею і Литвою'],
+ ['Переяславські статті','1659','Ю. Хмельницький і Московія','московські воєводи з військом в українських містах'],
+ ['Слободищенський трактат','1660','Ю. Хмельницький і Річ Посполита','розрив із Москвою; умови Гадяча без «Великого князівства Руського»'],
+ ['Московські статті','1665','І. Брюховецький і Московія','податки в Гетьманщині збирають московські воєводи'],
+ ['Андрусівське перемир'+A+'я','1667','Московія і Річ Посполита (без України)','поділ України по Дніпру, Київ — Москві на 2 роки'],
+ ['Корсунські статті','1669','П. Дорошенко й Османська імперія','протекторат султана, заборона брати ясир'],
+ ['Глухівські статті','1669','Д. Многогрішний і Московія','воєводи лише в 5 містах, заборона зносин з іноземними державами'],
+ ['Бучацький мир','1672','Річ Посполита й Османська імперія','Поділля відходить Туреччині'],
+ ['Бахчисарайський мир','1681','Московія, Туреччина і Крим','кордон по Дніпру, землі між Дніпром і Бугом не заселяти'],
+ ['«Вічний мир»','1686','Московія і Річ Посполита (без України)','Лівобережжя, Київ і Запоріжжя — Москві, Правобережжя — Польщі']
+];
+const COLS=['Роки','Хто і з ким','Головна умова'];
+const Q=[
+ {t:'«…гетьман Військ Руських до кінця свого життя буде Гетьманом Військ Руських і першим сенатором у Київському, Брацлавському та Чернігівському воєводствах. А після його смерті має бути вільний вибір гетьмана…»',who:'уривок із тексту договору',a:0,src:'Три воєводства — це «Велике князівство Руське».'},
+ {t:'«…Місто Київ на сторону Речі Посполитої має бути віддане... через два роки, від нинішнього договору рахуючи... А внизу по Дніпру земля, що називається Запороги, і тамтешні козаки... мають бути під високою рукою обох великих государів...»',who:'уривок із тексту договору',a:4,src:'Київ на 2 роки і Запоріжжя «під обома государями».'},
+ {t:'«…розділили Україну навпіл і хочуть нашу отчизну, милу Україну, занедбати»',who:'так П. Дорошенко схарактеризував домовленості московського царя й польського короля',a:4,src:'«Навпіл» — поділ по Дніпру.'},
+ {t:'«Вони... приговорили та постановили мир на тринадцять років під корисними умовами для обох монархій; покривджено тільки козаків, оскільки постановлено в тих пактах, щоб низові запорозькі козаки лишались у послушенстві обох монархій...»',who:'так охарактеризував договір Самійло Величко',a:4,src:'«Тринадцять років» — перемир'+A+'я на 13,5 року.'},
+ {t:'«Щоб наш гетьман завжди був утверджений у своїй достойності аж до останнього дня життя свого так, щоб його ніхто не міг із султанової влади перемінити і з престолу його скинути... Нехай не учинить султан турецький мир, а ні хан татарський... із королем польським і з царем московським... без відома та згоди нашого гетьмана й всього козацького війська...»',who:'уривок із тексту договору',a:5,src:'Султан і хан — це протекторат Османської імперії.'},
+ {t:'«…Договорилися ми й постановили, що всієї Малої Росії цієї сторони Дніпра… містам і землям… як вони до цього часу договором про перемир'+A+'я на стороні їхньої царської величності перебували, так і тепер залишатися мають… Запороги, козаки, що живуть на Січі, і в Кодаку… мають бути … у володінні і в державі їхньої царської величності…»',who:'уривок із тексту договору',a:9,src:'Запоріжжя вже не спільне, а лише московське.'},
+ {t:'«Запорозьке військо ніколи не зречеться свого давнього достоянія [Правобережної України], не так воно станеться, як Москва у своїх мирових умовах із поляками постановила, — зробимо так, як нам треба!..»',who:'так гетьман І. Самойлович відреагував на договір',a:9,src:'Москва остаточно визнала Правобережжя польським.'},
+ {t:'«Перемир'+A+'ю бути на 20 років; рубежем бути річці Дніпру…»',who:'умови договору в переказі',a:8,src:'Перемир'+A+'я на 20 років між Москвою і Туреччиною, кордон по Дніпру.'}
+];
+const $=s=>document.querySelector(s);
+let sel=null, placed=0, miss=[0,0], t=0, tick=null, round=1, qi=0, qok=0, qlocked=false;
+const TOTAL=T.length*3;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function paint(){ if(round===1){$('#lab0').textContent='Зібрано';$('#s0').textContent=placed+'/'+TOTAL;$('#s1').textContent=miss[0]}
+  else {$('#lab0').textContent='Цитати';$('#s0').textContent=qok+'/'+Q.length;$('#s1').textContent=miss[1]} }
+/* ---------- round 1 ---------- */
+function build(){
+  const b=$('#board'); b.querySelectorAll('.lead,.slot').forEach(e=>e.remove());
+  T.forEach((r,i)=>{
+    const l=document.createElement('div'); l.className='lead'; l.innerHTML='<em>'+(i+1)+'</em><span>'+r[0]+'</span>'; b.append(l);
+    for(let c=1;c<=3;c++){const s=document.createElement('div'); s.className='slot'; s.dataset.r=i; s.dataset.c=c; s.textContent='?'; b.append(s); s.addEventListener('click',()=>{if(sel)drop(s)})}
+  });
+  const p=$('#pool'); p.innerHTML='';
+  for(let c=1;c<=3;c++){
+    const lane=document.createElement('div'); lane.className='lane';
+    lane.innerHTML='<h3>'+COLS[c-1]+'</h3><div class="cards"></div>';
+    const box=lane.querySelector('.cards');
+    shuffle(T.map((r,i)=>i)).forEach(i=>{
+      const k=document.createElement('div'); k.className='card'+(c===1?' y':''); k.textContent=T[i][c];
+      k.dataset.v=T[i][c]; k.dataset.c=c; k.tabIndex=0;
+      k.addEventListener('click',()=>choose(k)); k.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(k)}});
+      box.append(k)
+    });
+    p.append(lane)
+  }
+  sel=null; placed=0; miss[0]=0; paint(); $('#finish').classList.add('hidden')
+}
+function targets(){document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('target',!!sel&&s.dataset.c===sel.dataset.c&&!s.classList.contains('done')&&!s.classList.contains('shown')))}
+function choose(k){ if(sel) sel.classList.remove('sel'); sel=(sel===k)?null:k; if(sel) sel.classList.add('sel'); targets() }
+function shake(s){s.classList.remove('bad'); void s.offsetWidth; s.classList.add('bad')}
+function drop(s){
+  if(s.classList.contains('done')||s.classList.contains('shown')) return;
+  if(s.dataset.c!==sel.dataset.c){shake(s);return}
+  if(!tick) startT();
+  if(T[s.dataset.r][s.dataset.c]===sel.dataset.v){
+    s.textContent=sel.dataset.v; s.classList.add('done'); s.classList.remove('target');
+    const box=sel.parentNode; sel.remove(); sel=null;
+    if(!box.children.length) box.innerHTML='<span class="empty">Усі картки розкладено ✓</span>';
+    placed++; paint(); targets();
+    if(placed===TOTAL) fin('Договори зібрано!','Час: <b>'+fmt(t)+'</b> · помилок: <b>'+miss[0]+'</b><br>Тепер — раунд 2: «Чия цитата?»')
+  } else { miss[0]++; shake(s); sel.classList.remove('sel'); sel=null; targets(); paint() }
+}
+$('#reveal').addEventListener('click',()=>{
+  document.querySelectorAll('.slot').forEach(s=>{ if(!s.classList.contains('done')){ s.textContent=T[s.dataset.r][s.dataset.c]; s.classList.add('shown'); s.classList.remove('target') } });
+  document.querySelectorAll('.cards').forEach(b=>b.innerHTML='<span class="empty">Відповіді на дошці</span>'); sel=null
+});
+$('#reset').addEventListener('click',build);
+/* ---------- round 2 ---------- */
+let order=[];
+function build2(){ order=Q.map((q,i)=>i); qi=0; qok=0; miss[1]=0; showQ(); paint() }
+function showQ(){
+  const q=Q[order[qi]]; qlocked=false;
+  $('#qnum').textContent='Цитата '+(qi+1)+' / '+Q.length;
+  $('#qdots').innerHTML=Q.map((_,i)=>'<i class="'+(i<qi?'ok':i===qi?'cur':'')+'"></i>').join('');
+  $('#qtext').textContent=q.t; $('#qwho').textContent='— '+q.who;
+  const o=$('#opts'); o.innerHTML='';
+  T.forEach((r,i)=>{const b=document.createElement('button'); b.className='opt'; b.textContent=r[0]; b.addEventListener('click',()=>pick(b,i)); o.append(b)});
+  $('#qsrc').classList.add('hidden'); $('#qnext').classList.add('hidden');
+}
+function pick(b,i){
+  if(qlocked||b.disabled) return; if(!tick) startT();
+  const q=Q[order[qi]];
+  if(i===q.a){ qlocked=true; b.classList.add('right'); qok++; paint();
+    document.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('dim')});
+    $('#qsrc').innerHTML='<b>'+T[q.a][0]+', '+T[q.a][1]+' р.</b> '+q.src; $('#qsrc').classList.remove('hidden');
+    $('#qnext').textContent= qi===Q.length-1 ? 'Завершити' : 'Далі →'; $('#qnext').classList.remove('hidden');
+  } else { miss[1]++; b.classList.add('wrong'); b.disabled=true; paint() }
+}
+$('#qnext').addEventListener('click',()=>{ if(qi<Q.length-1){qi++;showQ()} else fin('Усі цитати розпізнано!','Помилок у цитатах: <b>'+miss[1]+'</b><br>Час заняття: <b>'+fmt(t)+'</b>') });
+$('#reset2').addEventListener('click',build2);
+/* ---------- common ---------- */
+function setRound(r){ round=r; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',+x.dataset.r===r));
+  $('#r1').classList.toggle('hidden',r!==1); $('#r2').classList.toggle('hidden',r!==2); $('#finish').classList.add('hidden'); paint() }
+document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>setRound(+x.dataset.r)));
+function fin(h,p){ $('#ftitle').textContent=h; $('#fres').innerHTML=p; $('#again').textContent= round===1?'До раунду 2 →':'Ще раз'; $('#finish').classList.remove('hidden') }
+$('#view').addEventListener('click',()=>$('#finish').classList.add('hidden'));
+$('#again').addEventListener('click',()=>{ $('#finish').classList.add('hidden'); if(round===1) setRound(2); else build2() });
+function fmt(x){return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function showT(){ $('#timer').textContent='⏱ '+fmt(t) }
+function startT(){ if(tick) return; tick=setInterval(()=>{t++;showT()},1000); $('#timer').classList.add('run') }
+function stopT(){ clearInterval(tick); tick=null; $('#timer').classList.remove('run') }
+$('#timer').addEventListener('click',()=>tick?stopT():startT());
+build(); build2(); setRound(1);
+</script>
+
+</body>
+</html>
